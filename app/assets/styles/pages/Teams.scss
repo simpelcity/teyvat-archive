@@ -1,0 +1,64 @@
+@use '../variables' as *;
+
+.team-search .form-control::placeholder {
+  color: $secondary;
+}
+
+.team-row > .card {
+  transition: border-color 0.2s ease-out;
+  
+  &:hover,
+  &:focus-visible {
+    border-color: $primary;
+  }
+}
+
+.member-side_icon-wrap {
+  position: relative;
+  // overflow: hidden;
+  width: 90px;
+  aspect-ratio: 1;
+}
+
+.side-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: auto;
+  transform: translate(-50%, -68%);
+}
+
+// Fixed columns so every row's lineup is the same width, whatever the names
+.team-row__lineup {
+  display: grid;
+  grid-template-columns: repeat(4, 118px);
+  flex-shrink: 0;
+}
+
+.member-side_icon-wrap {
+  margin-inline: auto;
+}
+
+.team-row__member-name {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+// .team-row__element {
+//   padding: 1px;
+// }
+
+@media (max-width: 767.98px) {
+  .team-row .card-body {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .team-row__lineup {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -391,6 +391,10 @@ export type Database = {
           level: number
           updated_at: string | null
           user_id: string | null
+          weapon_affix_level: number | null
+          weapon_id: number | null
+          weapon_level: number | null
+          weapon_promote_level: number | null
         }
         Insert: {
           active_constellation_num?: number
@@ -403,6 +407,10 @@ export type Database = {
           level: number
           updated_at?: string | null
           user_id?: string | null
+          weapon_affix_level?: number | null
+          weapon_id?: number | null
+          weapon_level?: number | null
+          weapon_promote_level?: number | null
         }
         Update: {
           active_constellation_num?: number
@@ -415,6 +423,10 @@ export type Database = {
           level?: number
           updated_at?: string | null
           user_id?: string | null
+          weapon_affix_level?: number | null
+          weapon_id?: number | null
+          weapon_level?: number | null
+          weapon_promote_level?: number | null
         }
         Relationships: [
           {
@@ -422,6 +434,13 @@ export type Database = {
             columns: ["character_id"]
             isOneToOne: false
             referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_builds_weapon_id_fkey"
+            columns: ["weapon_id"]
+            isOneToOne: false
+            referencedRelation: "weapons"
             referencedColumns: ["id"]
           },
         ]
@@ -444,21 +463,6 @@ export type Database = {
           id?: number
           name_element_slug?: string | null
           name_slug?: string | null
-        }
-        Relationships: []
-      }
-      character_details_list: {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
         }
         Relationships: []
       }
@@ -896,9 +900,60 @@ export type Database = {
           },
         ]
       }
+      team_members: {
+        Row: {
+          character_id: number
+          id: number
+          position: number
+          team_id: number
+        }
+        Insert: {
+          character_id: number
+          id?: number
+          position: number
+          team_id: number
+        }
+        Update: {
+          character_id?: number
+          id?: number
+          position?: number
+          team_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          id: number
+          name: string
+        }
+        Insert: {
+          id?: number
+          name?: string
+        }
+        Update: {
+          id?: number
+          name?: string
+        }
+        Relationships: []
+      }
       weapons: {
         Row: {
-          description: string | null
+          description: string
           icon: string
           id: number
           name: string
@@ -907,7 +962,7 @@ export type Database = {
           type_name: string
         }
         Insert: {
-          description?: string | null
+          description: string
           icon: string
           id: number
           name: string
@@ -916,7 +971,7 @@ export type Database = {
           type_name: string
         }
         Update: {
-          description?: string | null
+          description?: string
           icon?: string
           id?: number
           name?: string
@@ -982,7 +1037,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      sync_characters: { Args: { payload: Json }; Returns: number }
     }
     Enums: {
       character_rarity: "4" | "5"
