@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import type { Team } from '~/types/team'
 import type { Element } from '~/types/character'
-import { getElementColors, getElementIcons } from '~/constants/elements'
+import { getElementColors, getElementIcons, getTeamBonus } from '~/constants/elements'
 
 const props = defineProps<{ team: Team }>()
 
 const members = computed(() =>
   props.team.members.map(({ character }) => {
     const { color } = getElementColors(character.element as Element)
-    const { image } = getElementIcons(character.element as Element)
+    const { img } = getElementIcons(character.element as Element)
     return {
-      image,
+      img,
       character,
       displayName: character.name.toLowerCase() === 'traveler' ? `${character.element} Traveler` : character.name,
       color,
@@ -19,9 +19,23 @@ const members = computed(() =>
   })
 )
 
-const elements = computed(() => members.value.map(m => m.character.element).join(', '))
-
 const slug = computed(() => props.team.name.toLowerCase().replace(/ /g, '_'))
+
+const teamBonus = getTeamBonus(props.team)
+
+// Icons per active bonus: its element repeated elementAmount times (2), or the team's 4 elements for Protective Canopy
+const activeBonuses = computed(() =>
+  teamBonus
+    .filter(b => b.active)
+    .map(b => ({
+      name: b.name,
+      elements: (typeof b.element === 'string'
+        ? Array(b.elementAmount).fill(b.element)
+        : [...new Set(props.team.members.map(m => m.character.element))]) as Element[],
+    }))
+)
+
+console.log(activeBonuses.value)
 </script>
 
 <template>
@@ -30,8 +44,25 @@ const slug = computed(() => props.team.name.toLowerCase().replace(/ /g, '_'))
       <BCardBody class="d-flex align-items-center gap-4 w-100">
         <div class="team-row__info flex-grow-1 flex-shrink-1">
           <h2 class="team-row__name font-genshin fs-4">{{ team.name }}</h2>
-          <div class="team-row__elements d-flex gap-1" role="img" :aria-label="`Elements: ${elements}`">
-            <img v-for="m in members" :key="m.character.id" :src="m.image" :style="{ borderColor: `${m.color} !important`, padding: '3px' }" alt="" width="30" height="30" class="team-row__element rounded-circle border border-2 bg-dark" />
+          <div class="team-row__elements d-flex gap-1">
+            <div
+              v-for="bonus in activeBonuses"
+              :key="bonus.name"
+              class="d-flex gap-1"
+              role="img"
+              :aria-label="`${bonus.name}: ${bonus.elements.join(', ')}`"
+            >
+              <img
+                v-for="(el, i) in bonus.elements"
+                :key="i"
+                :src="getElementIcons(el).icon"
+                :style="{ borderColor: `${getElementColors(el).color} !important`, padding: '2px' }"
+                alt=""
+                width="30"
+                height="30"
+                class="team-row__element rounded-circle border border-2 bg-dark"
+              />
+            </div>
           </div>
         </div>
     

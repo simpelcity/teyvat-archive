@@ -1,4 +1,4 @@
-import type { Element, Elements } from '~/types/character'
+import type { Element } from '~/types/character'
 import type { Team } from '~/types/team'
 
 import ImageAnemo from '~/assets/images/elements/Anemo.png'
@@ -132,7 +132,7 @@ const elementalBonus = [
   },
   {
     name: "Protective Canopy",
-    element: "any",
+    element: null,
     elementAmount: 1,
     description: "All Elemental RES +15%, Physical RES +15%."
   }
@@ -146,13 +146,16 @@ export function getElementColors(element: Element) {
 }
 
 export function getElementIcons(element: Element) {
-  const image = elementImage[element]
+  const img = elementImage[element]
   const icon = elementIcon[element]
-  return { image, icon }
+  return { img, icon }
 }
 
-export function getTeamBonus(elements: Elements, team: Team) {
+export function getTeamBonus(team: Team) {
   const full = team.members.length >= 4
+  const elements = Object.entries(
+    Object.groupBy(team.members, m => m.character.element)
+  ).map(([name, members]) => ({ name, amount: members!.length }))
 
   const bonuses = elementalBonus.map(b => ({
     ...b,
