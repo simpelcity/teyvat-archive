@@ -14,9 +14,11 @@
 }
 
 .member-side_icon-wrap {
+  @media (max-width: 576px) {
+    width: 65px !important;
+  }
   position: relative;
-  // overflow: hidden;
-  width: 90px;
+  width: 70px;
   aspect-ratio: 1;
 }
 
@@ -29,10 +31,20 @@
   transform: translate(-50%, -68%);
 }
 
+.elements-circle,
+.team-bonus-table {
+  max-height: 358px;
+}
+
+.team-bonus-table {
+  overflow-y: scroll;
+  scrollbar-color: gray $dark-subtle;
+}
+
 // Fixed columns so every row's lineup is the same width, whatever the names
 .team-row__lineup {
   display: grid;
-  grid-template-columns: repeat(4, 118px);
+  grid-template-columns: repeat(4, 98px);
   flex-shrink: 0;
 }
 
@@ -48,10 +60,6 @@
   line-height: 1.15;
 }
 
-// .team-row__element {
-//   padding: 1px;
-// }
-
 @media (max-width: 767.98px) {
   .team-row .card-body {
     flex-direction: column;
@@ -60,5 +68,12 @@
 
   .team-row__lineup {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.member-name {
+  font-size: 1.25rem;
+  @media (max-width: 768px) {
+    font-size: 1rem;
   }
 }

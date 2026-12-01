@@ -49,6 +49,15 @@ const elementSlots: { element: Element; cx: number; cy: number }[] = [
 
 const teamElements = new Set(team.value.members.map(m => m.character.element))
 
+const isMobile = ref(false)
+
+onMounted(() => {
+  const mq = window.matchMedia('(max-width: 767.98px)')
+  isMobile.value = mq.matches
+  const update = (e: MediaQueryListEvent) => (isMobile.value = e.matches)
+  mq.addEventListener('change', update)
+  onBeforeUnmount(() => mq.removeEventListener('change', update))
+})
 </script>
 
 <template>
@@ -69,11 +78,11 @@ const teamElements = new Set(team.value.members.map(m => m.character.element))
       <section class="mb-4 text-center" aria-labelledby="members-heading">
         <h2 id="members-heading">Members</h2>
 
-        <BRow cols="4">
+        <BRow cols="2" cols-md="4" class="g-3">
           <BCol v-for="member in team.members" :key="member.character.id">
-            <BCard class="" no-body>
+            <BCard no-body class="h-100">
               <div class="d-flex align-items-center justify-content-center gap-1 py-1">
-                <span class="fs-5">{{ member.character.name.toLowerCase() === 'traveler' ? `${member.character.element} Traveler` : member.character.name }}</span>
+                <span class="member-name">{{ member.character.name.toLowerCase() === 'traveler' ? `${member.character.element} Traveler` : member.character.name }}</span>
                 <img
                   :src="getElementIcons(member.character.element as Element).img"
                   width="25"
@@ -93,7 +102,7 @@ const teamElements = new Set(team.value.members.map(m => m.character.element))
                 class="object-fit-cover"
               />
 
-              <div class="d-flex flex-column align-items-center py-2">
+              <div class="d-flex flex-column align-items-center py-1">
                 <span>Position: {{ member.position }}</span>
               </div>
             </BCard>
@@ -105,7 +114,7 @@ const teamElements = new Set(team.value.members.map(m => m.character.element))
         <h2 id="bonus-heading" class="text-center">Team Bonus</h2>
 
         <BRow>
-          <BCol cols="4" class="elements-circle">
+          <BCol cols="12" md="4" class="elements-circle">
             <div class="position-relative h-100">
               <svg class="rings"  viewBox="0 0 600 600" role="img" :aria-label="`Team elements: ${[...teamElements].join(', ')}`">
                 <defs>
@@ -287,13 +296,41 @@ const teamElements = new Set(team.value.members.map(m => m.character.element))
               </svg>
             </div>
           </BCol>
-          <BCol cols="8">
-            <div class="d-flex flex-column ms-5">
+          <BCol cols="12" md="8" class="team-bonus-table">
+            <div class="d-flex flex-column ms-md-5">
               <div v-for="bonus in teamBonus">
-                <div :class="`d-flex bg-dark-subtle justify-content-between fs-5 py-1 px-3 rounded-1 ${bonus.active ? '' : 'opacity-25'}`">
-                  <div v-if="bonus.element !== 'any'" class="d-flex align-items-center column-gap-1">
-                    <img :src="getElementIcons(bonus.element as Element).icon" width="25" height="25" class="border border-2 rounded-circle" :style="{ background: `${getElementColors(bonus.element as Element).bg2}`, borderColor: `${getElementColors(bonus.element as Element).color} !important` }" />
-                    <img :src="getElementIcons(bonus.element as Element).icon" width="25" height="25" class="border border-2 rounded-circle" :style="{ background: `${getElementColors(bonus.element as Element).bg2}`, borderColor: `${getElementColors(bonus.element as Element).color} !important` }" />
+                <div :class="`d-flex justify-content-between fs-5 py-1 px-3 rounded-1 bg-dark-subtle${bonus.active ? '' : ' opacity-25'}`">
+                  <div v-if="bonus.element !== null" class="d-flex align-items-center column-gap-1">
+                    <span
+                      class="d-inline-flex border border-2 rounded-circle"
+                      :style="{
+                        background: teamElements.has(bonus.element) ? getElementColors(bonus.element as Element).bg2 : '#495368',
+                        borderColor: `${teamElements.has(bonus.element) ? getElementColors(bonus.element as Element).color : '#908878'} !important`,
+                      }"
+                    >
+                      <img
+                        :src="getElementIcons(bonus.element as Element).icon"
+                        alt=""
+                        width="21"
+                        height="21"
+                        :style="{ filter: teamElements.has(bonus.element) ? undefined : 'url(#element-off)' }"
+                      />
+                    </span>
+                    <span
+                      class="d-inline-flex border border-2 rounded-circle"
+                      :style="{
+                        background: teamElements.has(bonus.element) ? getElementColors(bonus.element as Element).bg2 : '#495368',
+                        borderColor: `${teamElements.has(bonus.element) ? getElementColors(bonus.element as Element).color : '#908878'} !important`,
+                      }"
+                    >
+                      <img
+                        :src="getElementIcons(bonus.element as Element).icon"
+                        alt=""
+                        width="21"
+                        height="21"
+                        :style="{ filter: teamElements.has(bonus.element) ? undefined : 'url(#element-off)' }"
+                      />
+                    </span>
                   </div>
                   <span v-else :class="`text-primary`">Any 4 Unique Elements</span>
 

@@ -139,6 +139,13 @@ const skillTabIndex = ref(0)
 
 // Start on "Talent Info" each time a different skill is opened
 watch(selectedSkill, () => { skillTabIndex.value = 0 })
+
+let isMobile
+if (window?.innerWidth <= 768) {
+  isMobile = true
+} else {
+  isMobile = false
+}
 </script>
 
 <template>
@@ -173,63 +180,65 @@ watch(selectedSkill, () => { skillTabIndex.value = 0 })
                         color-mix(in srgb, ${getElementColors(character.character.element as Element).color} 25%, #1c1c28))`
                     }"
                   />
-  
-                  <div class="d-flex position-absolute bottom-0 start-0 bg-dark bg-opacity-25 w-100 d-flex justify-content-evenly py-2">
-                    <div role="button" @click="openSkill(skill)" v-for="skill in skills" class="bg-dark bg-opacity-50 rounded-circle border border-secondary position-relative">
-                      <img :src="skill.skill.icon" alt="" width="35" height="35" class="" />
-                      <span class="position-absolute top-50 start-50 badge rounded-pill bg-dark d-flex justify-content-center align-items-center py-0 px-1 test">{{ skill.level }}</span>
-                    </div>
-                    
-                    <BModal v-model="showSkillModal" title="Details" centered no-footer data-bs-theme="dark">
-                      <template v-if="selectedSkill">
-                        <div class="">
-                          <div class="d-flex column-gap-2 mb-3">
-                            <div class="bg-dark rounded-circle border border-2 border-secondary">
-                              <img :src="selectedSkill.skill.icon" alt="" width="50" height="50" class="" />
-                            </div>
-  
-                            <div class="d-flex flex-column justify-content-center text-start">
-                              <span class="text-primary fs-5">{{ selectedSkill.skill.name }}</span>
-                              <span class="text-muted">{{ selectedSkill.skill.skill_type.name }} Talent  | Lv. {{ selectedSkill.level }}</span>
-                            </div>
-                          </div>
-  
-                          <BTabs
-                            v-model:index="skillTabIndex"
-                            pills
-                            fill
-                            justified
-                            nav-class="mb-3"
-                            content-class="text-start"
-                            active-nav-item-class="text-dark"
-                            inactive-nav-item-class="bg-light bg-opacity-25 text-light"
-                          >
-                            <BTab title="Talent Info" title-link-class="rounded-end-0 rounded-start-5">
-                              <div class="skill-table-scroll">
-                                <p class="text-secondary mb-0" v-html="formatEffect(selectedSkill.skill.description)" />
-                              </div>
-                            </BTab>
 
-                            <BTab
-                              title="Skill Attributes"
-                              :title-link-class="selectedSkill.skill.affixes.length ? 'rounded-start-0 rounded-end-5' : 'rounded-start-0 rounded-end-5 text-opacity-0'"
-                              :disabled="!selectedSkill.skill.affixes.length"
-                            >
-                              <div class="d-flex flex-column row-gap-2 px-2 skill-table-scroll">
-                                <div
-                                  v-for="affix in selectedSkill.skill.affixes"
-                                  :key="affix.name"
-                                  class="d-flex justify-content-between bg-light bg-opacity-10 py-2 px-3 border border-secondary border-opacity-25"
-                                >
-                                  <span>{{ affix.name }}</span>
-                                  <span>{{ affix.value }}</span>
-                                </div>
+                  <div v-if="!isMobile">
+                    <div class="d-flex position-absolute bottom-0 start-0 bg-dark bg-opacity-25 w-100 d-flex justify-content-evenly py-2">
+                      <div role="button" @click="openSkill(skill)" v-for="skill in skills" class="bg-dark bg-opacity-50 rounded-circle border border-secondary position-relative">
+                        <img :src="skill.skill.icon" alt="" width="35" height="35" class="" />
+                        <span class="position-absolute top-50 start-50 badge rounded-pill bg-dark d-flex justify-content-center align-items-center py-0 px-1 test">{{ skill.level }}</span>
+                      </div>
+                      
+                      <BModal v-model="showSkillModal" title="Details" centered no-footer data-bs-theme="dark">
+                        <template v-if="selectedSkill">
+                          <div class="">
+                            <div class="d-flex column-gap-2 mb-3">
+                              <div class="bg-dark rounded-circle border border-2 border-secondary">
+                                <img :src="selectedSkill.skill.icon" alt="" width="50" height="50" class="" />
                               </div>
-                            </BTab>
-                          </BTabs>
-                        </div>
-                      </template>
-                    </BModal>
+    
+                              <div class="d-flex flex-column justify-content-center text-start">
+                                <span class="text-primary fs-5">{{ selectedSkill.skill.name }}</span>
+                                <span class="text-muted">{{ selectedSkill.skill.skill_type.name }} Talent  | Lv. {{ selectedSkill.level }}</span>
+                              </div>
+                            </div>
+    
+                            <BTabs
+                              v-model:index="skillTabIndex"
+                              pills
+                              fill
+                              justified
+                              nav-class="mb-3"
+                              content-class="text-start"
+                              active-nav-item-class="text-dark"
+                              inactive-nav-item-class="bg-light bg-opacity-25 text-light"
+                            >
+                              <BTab title="Talent Info" title-link-class="rounded-end-0 rounded-start-5">
+                                <div class="skill-table-scroll">
+                                  <p class="text-secondary mb-0" v-html="formatEffect(selectedSkill.skill.description)" />
+                                </div>
+                              </BTab>
+
+                              <BTab
+                                title="Skill Attributes"
+                                :title-link-class="selectedSkill.skill.affixes.length ? 'rounded-start-0 rounded-end-5' : 'rounded-start-0 rounded-end-5 text-opacity-0'"
+                                :disabled="!selectedSkill.skill.affixes.length"
+                              >
+                                <div class="d-flex flex-column row-gap-2 px-2 skill-table-scroll">
+                                  <div
+                                    v-for="affix in selectedSkill.skill.affixes"
+                                    :key="affix.name"
+                                    class="d-flex justify-content-between bg-light bg-opacity-10 py-2 px-3 border border-secondary border-opacity-25"
+                                  >
+                                    <span>{{ affix.name }}</span>
+                                    <span>{{ affix.value }}</span>
+                                  </div>
+                                </div>
+                              </BTab>
+                            </BTabs>
+                          </div>
+                        </template>
+                      </BModal>
+                    </div>
                   </div>
                 </div>
               </BCardBody>
@@ -237,24 +246,86 @@ watch(selectedSkill, () => { skillTabIndex.value = 0 })
           </BCol>
 
           <BCol md="8">
-            <div class="d-flex align-items-center gap-2">
-              <img class="" width="50" height="50" :src="getElementIcons(character.character.element as Element).img" />
-              <div>
-                <div class="d-flex align-items-center gap-2">
-                  <h4 class="font-genshin mb-0">{{ displayName(character) }}</h4>
-                  <div class="badge text-bg-primary">Lv. {{ character.level }}</div>
-                </div>
-                <div class="d-flex align-items-center gap-2 text-muted">
-                  <div class="d-flex">
-                    <Star v-for="n in character.character.rarity" :key="n" class="text-warning" fill="#ffc107" :size="16" />
+            <div :class="isMobile ? 'card mb-3' : ''">
+              <div :class="`d-flex align-items-center gap-2${isMobile ? ' p-2' : ''}`">
+                <img class="" width="50" height="50" :src="getElementIcons(character.character.element as Element).img" />
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <h4 class="font-genshin mb-0">{{ displayName(character) }}</h4>
+                    <div class="badge text-bg-primary">Lv. {{ character.level }}</div>
                   </div>
-                  |
-                  <span class="text-muted">{{ character.build_weapons?.weapon.type_name }}</span>
+                  <div class="d-flex align-items-center gap-2 text-muted">
+                    <div class="d-flex">
+                      <Star v-for="n in character.character.rarity" :key="n" class="text-warning" fill="#ffc107" :size="16" />
+                    </div>
+                    |
+                    <span class="text-muted">{{ character.build_weapons?.weapon.type_name }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="isMobile">
+                <div class="d-flex bg-dark bg-opacity-25 w-100 d-flex justify-content-evenly py-2">
+                  <div role="button" @click="openSkill(skill)" v-for="skill in skills" class="bg-dark bg-opacity-50 rounded-circle border border-secondary position-relative">
+                    <img :src="skill.skill.icon" alt="" width="35" height="35" class="" />
+                    <span class="position-absolute top-50 start-50 badge rounded-pill bg-dark d-flex justify-content-center align-items-center py-0 px-1 test">{{ skill.level }}</span>
+                  </div>
+                  
+                  <BModal v-model="showSkillModal" title="Details" centered no-footer data-bs-theme="dark">
+                    <template v-if="selectedSkill">
+                      <div class="">
+                        <div class="d-flex column-gap-2 mb-3">
+                          <div class="bg-dark rounded-circle border border-2 border-secondary">
+                            <img :src="selectedSkill.skill.icon" alt="" width="50" height="50" class="" />
+                          </div>
+
+                          <div class="d-flex flex-column justify-content-center text-start">
+                            <span class="text-primary fs-5">{{ selectedSkill.skill.name }}</span>
+                            <span class="text-muted">{{ selectedSkill.skill.skill_type.name }} Talent  | Lv. {{ selectedSkill.level }}</span>
+                          </div>
+                        </div>
+
+                        <BTabs
+                          v-model:index="skillTabIndex"
+                          pills
+                          fill
+                          justified
+                          nav-class="mb-3"
+                          content-class="text-start"
+                          active-nav-item-class="text-dark"
+                          inactive-nav-item-class="bg-light bg-opacity-25 text-light"
+                        >
+                          <BTab title="Talent Info" title-link-class="rounded-end-0 rounded-start-5">
+                            <div class="skill-table-scroll">
+                              <p class="text-secondary mb-0" v-html="formatEffect(selectedSkill.skill.description)" />
+                            </div>
+                          </BTab>
+
+                          <BTab
+                            title="Skill Attributes"
+                            :title-link-class="selectedSkill.skill.affixes.length ? 'rounded-start-0 rounded-end-5' : 'rounded-start-0 rounded-end-5 text-opacity-0'"
+                            :disabled="!selectedSkill.skill.affixes.length"
+                          >
+                            <div class="d-flex flex-column row-gap-2 px-2 skill-table-scroll">
+                              <div
+                                v-for="affix in selectedSkill.skill.affixes"
+                                :key="affix.name"
+                                class="d-flex justify-content-between bg-light bg-opacity-10 py-2 px-3 border border-secondary border-opacity-25"
+                              >
+                                <span>{{ affix.name }}</span>
+                                <span>{{ affix.value }}</span>
+                              </div>
+                            </div>
+                          </BTab>
+                        </BTabs>
+                      </div>
+                    </template>
+                  </BModal>
                 </div>
               </div>
             </div>
             
-            <hr class="mt-2" />
+            <hr v-if="!isMobile" class="mt-2" />
 
             <BRow cols="1" class="g-3">
               <BCol>

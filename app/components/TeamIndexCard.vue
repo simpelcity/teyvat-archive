@@ -34,15 +34,13 @@ const activeBonuses = computed(() =>
         : [...new Set(props.team.members.map(m => m.character.element))]) as Element[],
     }))
 )
-
-console.log(activeBonuses.value)
 </script>
 
 <template>
   <NuxtLink :to="`/teams/${slug}`" class="team-row text-decoration-none">
     <BCard class="" no-body>
       <BCardBody class="d-flex align-items-center gap-4 w-100">
-        <div class="team-row__info flex-grow-1 flex-shrink-1">
+        <div class="team-row__info flex-grow-1 flex-shrink-1 d-flex flex-column align-items-center align-items-md-start">
           <h2 class="team-row__name font-genshin fs-4">{{ team.name }}</h2>
           <div class="team-row__elements d-flex gap-1">
             <div
