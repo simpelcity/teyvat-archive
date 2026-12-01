@@ -114,7 +114,14 @@ const activeConstellationIndex = ref(0)
 
 const properties = character.build_properties
 
-const selectedProperties = properties.filter(p => p.category === "selected").sort((a, b) => a.id - b.id)
+// In-game order (HP, CRIT Rate, ATK, CRIT DMG, DEF, Healing, EM, Incoming Healing), then elemental DMG, then ER (23) last.
+// Row ids can't be used: rows added later by a sync get higher ids.
+const statOrder = [2000, 20, 2001, 22, 2002, 26, 28, 27]
+const statRank = (id: number) => id === 23 ? 99 : statOrder.includes(id) ? statOrder.indexOf(id) : 50
+
+const selectedProperties = properties
+  .filter(p => p.category === "selected")
+  .sort((a, b) => statRank(a.property_type_id) - statRank(b.property_type_id))
 
 const skills =computed(() =>
   [...character.build_skills].sort((a, b) => a.id - b.id)
