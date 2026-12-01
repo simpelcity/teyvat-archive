@@ -29,14 +29,6 @@ a {
   width: fit-content;
 }
 
-.modal-header .btn-close {
-  padding: 8px;
-  margin-top: -8px;
-  margin-bottom: -8px;
-  margin-left: auto;
-  margin-right: -8px;
-}
-
 .bg-dark-subtle {
   background-color: $dark-subtle !important;
 }
@@ -59,4 +51,28 @@ main {
 
 .mirror {
   transform: scaleX(-1);
+}
+
+.small-sm {
+  @media (max-width: 576px) {
+    font-size: 0.875rem;
+  }
+}
+
+.fs-12-sm {
+  @media (max-width: 576px) {
+    font-size: 12px;
+  }
+}
+
+.fs-10-sm {
+  @media (max-width: 576px) {
+    font-size: 10px;
+  }
+}
+
+.fs-6-md {
+  @media (min-width: 768px) {
+    font-size: 1rem;
+  }
 }

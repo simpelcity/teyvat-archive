@@ -1,5 +1,5 @@
 <template>
-  <footer class="border-top border-secondary py-2 text-center text-secondary small">
+  <footer class="border-top border-secondary p-2 text-center text-secondary small">
     <p class="mb-1">
       Teyvat Archive · a personal Genshin Impact account archive ·
       <a href="https://github.com/simpelcity/teyvat-archive" target="_blank" rel="noopener" class="link-primary text-decoration-none">GitHub</a>

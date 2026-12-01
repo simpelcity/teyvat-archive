@@ -266,17 +266,17 @@ watch(selectedSkill, () => { skillTabIndex.value = 0 })
                   <BCardBody class="p-0">
                     <BRow cols="2" gutter-x="2">
                       <BCol v-for="p in selectedProperties" class="prop-div">
-                        <div class="d-flex align-items-center justify-content-between py-1 px-2">
-                          <div class="d-flex gap-1">
+                        <div class="d-flex align-items-center justify-content-between py-1 px-2 h-100">
+                          <div class="d-flex gap-1 align-items-center">
                             <div class="property-img d-flex">
                               <BImg v-if="p.property.icon" :src="p.property.icon" />
                             </div>
   
-                            <span class="text-muted">{{ p.property.name }}</span>
+                            <span class="text-muted small-sm">{{ p.property.name }}</span>
                           </div>
 
-                          <div class="">
-                            <span class="font-genshin">{{ p.final_value }}</span>
+                          <div>
+                            <span class="small-sm">{{ p.final_value }}</span>
                           </div>
                         </div>
                       </BCol>
@@ -333,7 +333,7 @@ watch(selectedSkill, () => { skillTabIndex.value = 0 })
                     v-for="c in character.build_constellations"
                     :key="c.id"
                     :title-item-class="['constellation-item', { 'constellation-locked': !c.is_actived }]"
-                    title-link-class="d-flex flex-column align-items-center gap-1"
+                    title-link-class="d-flex flex-column align-items-center gap-1 px-2 py-1 px-md-3 py-md-2"
                   >
                     <template #title>
                       <div
@@ -404,7 +404,7 @@ watch(selectedSkill, () => { skillTabIndex.value = 0 })
               </BCardHeader>
 
               <BCardBody>
-                <BRow cols="5" class="artifact-cards" gutter-x="3">
+                <BRow cols="2" cols-md="5" class="artifact-cards g-3">
                   <BCol v-for="relic in character.build_relics" :key="relic.id">
                     <CharacterArtifactCard :relic="relic" />
                   </BCol>
