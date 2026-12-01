@@ -8,17 +8,11 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
     "sync": "tsx --env-file-if-exists=.env scripts/sync.ts"
   },
   "dependencies": {
     "@bootstrap-vue-next/nuxt": "^1.0.0",
     "@fontsource-variable/nunito": "^5.3.0",
-    "@fortawesome/fontawesome-svg-core": "^7.3.1",
-    "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-regular-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^7.3.1",
-    "@fortawesome/vue-fontawesome": "^3.3.3",
     "@lucide/vue": "^1.67.0",
     "@nuxtjs/supabase": "^2.1.0",
     "@pinia/nuxt": "^1.0.3",
@@ -27,13 +21,11 @@
     "bootstrap-vue-next": "^1.2.4",
     "nuxt": "^4.6.3",
     "pinia": "^4.1.0",
-    "tailwindcss": "^4.3.3",
     "vue": "^3.5.44",
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.119.0",
-    "@types/bootstrap": "^5.2.11",
     "@types/node": "^26.6.6",
     "sass": "^1.107.1",
     "tsx": "^4.23.15"

@@ -2,4 +2,3 @@ allowBuilds:
   '@parcel/watcher': false
   esbuild: false
   vue-demi: false
-patchedDependencies:
