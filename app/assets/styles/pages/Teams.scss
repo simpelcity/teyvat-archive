@@ -31,9 +31,11 @@
   transform: translate(-50%, -68%);
 }
 
-.elements-circle,
 .team-bonus-table {
   max-height: 358px;
+  @media (min-width: 1400px) {
+    max-height: 413px;
+  }
 }
 
 .team-bonus-table {
@@ -75,5 +77,11 @@
   font-size: 1.25rem;
   @media (max-width: 768px) {
     font-size: 1rem;
+  }
+}
+
+.bonus-status {
+  @media (max-width: 576px) {
+    font-size: 0.875em;
   }
 }

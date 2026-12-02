@@ -23,8 +23,8 @@ const substats = computed(() =>
       <ul class="list-unstyled mb-0">
         <li class="d-flex justify-content-between ps-2 pe-1 py-1">
           <div class="mt-1">
-            <span class="text-limit small fs-12-sm text-muted mb-md-1">{{ relic.relic.name }}</span>
-            <div class="badge bg-dark text-secondary rounded-1 fs-10-sm">Lv. {{ relic.level }}</div>
+            <span class="text-limit artifact-name text-muted mb-md-1">{{ relic.relic.name }}</span>
+            <div class="badge bg-dark text-secondary rounded-1 artifact-lvl-badge">Lv. {{ relic.level }}</div>
           </div>
 
           <div class="popover-div">
@@ -48,7 +48,7 @@ const substats = computed(() =>
                   :style="{ background: `url(${getRarityBg(relic.rarity)}) no-repeat center / cover` }"
                 />
                 <div class="d-flex flex-column w-100">
-                  <span class="fs-6-md">{{ relic.relic.name }}</span>
+                  <span class="artifact-name-popover">{{ relic.relic.name }}</span>
                   <div class="d-flex gap-2 mb-auto">
                     <span class="badge text-bg-secondary rounded-1 mb-1 text-align-center fw-medium">{{ relic.relic.pos_name }}</span>
                   </div>
@@ -69,17 +69,17 @@ const substats = computed(() =>
           </div>
         </li>
 
-        <li class="d-flex justify-content-between p-2 bg-dark">
-          <span class="small-sm">{{ relic.main_property.name }}</span>
-          <span class="small-sm">{{ relic.main_value }}</span>
+        <li class="d-flex justify-content-between p-2 bg-dark artifact-main-stat">
+          <span class="">{{ relic.main_property.name }}</span>
+          <span class="">{{ relic.main_value }}</span>
         </li>
 
-        <li v-for="s in substats" class="d-flex justify-content-between p-2">
+        <li v-for="s in substats" class="d-flex justify-content-between p-2 artifact-sub-stat">
           <div class="d-flex align-items-center gap-2">
-            <span class="small fs-12-sm text-muted">{{ s.property.name }}</span>
+            <span class="text-muted">{{ s.property.name }}</span>
             <span v-if="s.times > 0" class="artifact-times">{{ s.times }}</span>
           </div>
-          <span class="small fs-12-sm text-muted">+{{ s.value }}</span>
+          <span class="text-muted">+{{ s.value }}</span>
         </li>
       </ul>
     </BCardBody>

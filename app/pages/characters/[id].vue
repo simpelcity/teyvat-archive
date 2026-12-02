@@ -140,12 +140,15 @@ const skillTabIndex = ref(0)
 // Start on "Talent Info" each time a different skill is opened
 watch(selectedSkill, () => { skillTabIndex.value = 0 })
 
-let isMobile
-if (window?.innerWidth <= 768) {
-  isMobile = true
-} else {
-  isMobile = false
-}
+const isMobile = ref(false)
+
+onMounted(() => {
+  const mq = window.matchMedia('(max-width: 768px)')
+  isMobile.value = mq.matches
+  const update = (e: MediaQueryListEvent) => (isMobile.value = e.matches)
+  mq.addEventListener('change', update)
+  onBeforeUnmount(() => mq.removeEventListener('change', update))
+})
 </script>
 
 <template>
@@ -337,17 +340,17 @@ if (window?.innerWidth <= 768) {
                   <BCardBody class="p-0">
                     <BRow cols="2" gutter-x="2">
                       <BCol v-for="p in selectedProperties" class="prop-div">
-                        <div class="d-flex align-items-center justify-content-between py-1 px-2 h-100">
+                        <div class="d-flex align-items-center justify-content-between py-1 px-2 h-100 selected-stats">
                           <div class="d-flex gap-1 align-items-center">
                             <div class="property-img d-flex">
                               <BImg v-if="p.property.icon" :src="p.property.icon" />
                             </div>
   
-                            <span class="text-muted small-sm">{{ p.property.name }}</span>
+                            <span class="text-muted">{{ p.property.name }}</span>
                           </div>
 
                           <div>
-                            <span class="small-sm">{{ p.final_value }}</span>
+                            <span class="">{{ p.final_value }}</span>
                           </div>
                         </div>
                       </BCol>
@@ -399,7 +402,7 @@ if (window?.innerWidth <= 768) {
               </BCardHeader>
     
               <BCardBody>
-                <BTabs v-model:index="activeConstellationIndex" nav-class="mb-3">
+                <BTabs v-model:index="activeConstellationIndex" nav-class="mb-3" class="constellation-tabs" no-fade>
                   <BTab
                     v-for="c in character.build_constellations"
                     :key="c.id"

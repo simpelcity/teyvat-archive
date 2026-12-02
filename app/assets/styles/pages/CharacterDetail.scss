@@ -86,3 +86,48 @@
 .text-opacity-0 {
   --bs-text-opacity: 0;
 }
+// BTabs only activates a tab after hydration, so the server HTML has every panel hidden.
+// Show the first panel until a tab is active, so the card is visible before the JS loads.
+.constellation-tabs .tab-content:not(:has(> .active)) > .tab-pane:first-child {
+  display: block;
+}
+
+.artifact-name {
+  font-size: 12px;
+  @media (min-width: 576px) {
+    font-size: 0.875rem;
+  }
+}
+
+.artifact-lvl-badge {
+  font-size: 10px;
+  @media (min-width: 576px) {
+    font-size: 12px;
+  }
+}
+
+.artifact-name-popover {
+  @media (min-width: 576px) {
+    font-size: 1rem;
+  }
+}
+
+.artifact-main-stat {
+  font-size: 0.875rem;
+  @media (min-width: 576px) {
+    font-size: 1rem;
+  }
+}
+
+.artifact-sub-stat {
+  font-size: 12px;
+  @media (min-width: 576px) {
+    font-size: 0.875rem;
+  }
+}
+
+.selected-stats {
+  @media (max-width: 576px) {
+    font-size: 0.875rem;
+  }
+}

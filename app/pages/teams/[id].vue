@@ -52,7 +52,7 @@ const teamElements = new Set(team.value.members.map(m => m.character.element))
 const isMobile = ref(false)
 
 onMounted(() => {
-  const mq = window.matchMedia('(max-width: 767.98px)')
+  const mq = window.matchMedia('(max-width: 768px)')
   isMobile.value = mq.matches
   const update = (e: MediaQueryListEvent) => (isMobile.value = e.matches)
   mq.addEventListener('change', update)
@@ -115,7 +115,7 @@ onMounted(() => {
 
         <BRow>
           <BCol cols="12" md="4" class="elements-circle">
-            <div class="position-relative h-100">
+            <div class="h-100">
               <svg class="rings"  viewBox="0 0 600 600" role="img" :aria-label="`Team elements: ${[...teamElements].join(', ')}`">
                 <defs>
                   <!-- paints the icon's shape in one flat colour -->
@@ -334,14 +334,14 @@ onMounted(() => {
                   </div>
                   <span v-else :class="`text-primary`">Any 4 Unique Elements</span>
 
-                  <span v-if="bonus.active">Activated <Check class="text-success" :size="30" /></span>
+                  <span v-if="bonus.active" class="bonus-status">Activated <Check class="text-success" :size="isMobile ? 25 : 30" /></span>
                   <span v-else><Ban class="mirror text-secondary" /></span>
                 </div>
 
                 <div class="p-3">
-                  <h5 :class="`${bonus.active ? 'text-primary' : 'text-secondary opacity-50'}`"><Diamond class="" :fill="bonus.active ? '#d3bc8e' : 'transparent'" :size="10" /> {{ bonus.name }}</h5>
+                  <h5 :class="`fs-6 ${bonus.active ? 'text-primary' : 'text-secondary opacity-50'}`"><Diamond class="" :fill="bonus.active ? '#d3bc8e' : 'transparent'" :size="10" /> {{ bonus.name }}</h5>
 
-                  <p :class="`${bonus.active ? '' : 'text-secondary opacity-50'}`">{{ bonus.description }}</p>
+                  <p :class="`small ${bonus.active ? '' : 'text-secondary opacity-50'}`">{{ bonus.description }}</p>
                 </div>
               </div>
             </div>

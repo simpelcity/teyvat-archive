@@ -35,7 +35,7 @@ const slug = computed(() =>
       />
 
       <BCardBody class="text-center">
-        <BCardTitle class="h5">{{ displayName }}</BCardTitle>
+        <BCardTitle class="h5 mb-0">{{ displayName }}</BCardTitle>
   
         <BCardText>
           <Star v-for="n in character.rarity" :key="n" class="text-warning" fill="#ffc107" :size="16" />

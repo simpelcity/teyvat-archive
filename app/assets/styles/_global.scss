@@ -52,27 +52,3 @@ main {
 .mirror {
   transform: scaleX(-1);
 }
-
-.small-sm {
-  @media (max-width: 576px) {
-    font-size: 0.875rem;
-  }
-}
-
-.fs-12-sm {
-  @media (max-width: 576px) {
-    font-size: 12px;
-  }
-}
-
-.fs-10-sm {
-  @media (max-width: 576px) {
-    font-size: 10px;
-  }
-}
-
-.fs-6-md {
-  @media (min-width: 768px) {
-    font-size: 1rem;
-  }
-}
