@@ -104,12 +104,6 @@ const isTraveler = (c: typeof character) => c.character.name.toLowerCase() === '
 const displayName = (c: typeof character) =>
   isTraveler(c) ? `${c.character.element} Traveler` : c.character.name
 
-const getProperty = (id: number) => lookups.getProperty(id)
-
-const constellations = computed(() =>
-  [...character.build_constellations].sort((a, b) => a.constellation.position - b.constellation.position)
-)
-
 const activeConstellationIndex = ref(0)
 
 const properties = character.build_properties
@@ -477,12 +471,13 @@ onMounted(() => {
                 <BCardTitle class="h5 font-genshin text-primary mb-0">Artifacts</BCardTitle>
               </BCardHeader>
 
-              <BCardBody>
-                <BRow cols="2" cols-md="5" class="artifact-cards g-3">
+              <BCardBody :class="!character.build_relics.length && 'text-center'">
+                <BRow v-if="character.build_relics.length" cols="2" cols-md="5" class="artifact-cards g-3">
                   <BCol v-for="relic in character.build_relics" :key="relic.id">
                     <CharacterArtifactCard :relic="relic" />
                   </BCol>
                 </BRow>
+                <span v-else class="text-secondary text-opacity-75">No Artifacts equipped</span>
               </BCardBody>
             </BCard>
           </BCol>

@@ -2,9 +2,13 @@
 -- genshin-account/characters.json. Only rows whose values changed are written;
 -- build rows that are no longer in the JSON (e.g. an unequipped relic) are deleted.
 -- Run this file once in the Supabase SQL editor, then use `pnpm sync`.
+-- Returns { rows: <rows written>, characters: [<names of characters with any change>] }.
 
-create or replace function sync_characters(payload jsonb)
-returns integer
+-- The return type changed from integer, which create or replace cannot do.
+drop function if exists sync_characters(jsonb);
+
+create function sync_characters(payload jsonb)
+returns jsonb
 language plpgsql
 set search_path = public
 as $$
@@ -12,10 +16,10 @@ declare
   c jsonb; b jsonb; w jsonb;
   v_cid bigint; v_build bigint; v_bw bigint;
   v_skill_ids bigint[]; v_relic_ids bigint[]; v_set_ids bigint[];
-  n int; total int := 0;
+  n int; total int := 0; before int; changed text[] := '{}';
 begin
   for c in select * from jsonb_array_elements(payload) loop
-    b := c->'base'; w := c->'weapon'; v_cid := (b->>'id')::bigint;
+    b := c->'base'; w := c->'weapon'; v_cid := (b->>'id')::bigint; before := total;
 
     -- Character
     insert into characters (id, name, icon, image, side_icon, element, rarity, weapon_type)
@@ -249,9 +253,13 @@ begin
     when not matched then insert (character_id, property_type_id) values (v_cid, s.pt)
     when not matched by source and t.character_id = v_cid then delete;
     get diagnostics n = row_count; total := total + n;
+
+    if total > before then
+      changed := changed || case when b->>'name' = 'Traveler' then (b->>'element') || ' Traveler' else b->>'name' end;
+    end if;
   end loop;
 
-  return total;
+  return jsonb_build_object('rows', total, 'characters', to_jsonb(changed));
 end;
 $$;
 

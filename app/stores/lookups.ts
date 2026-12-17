@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia'
-import type { PropertyMap } from '~/types/property_map'
+import type { Tables } from '~/types/database.types'
+
+type PropertyMap = Tables<'property_map'>
 
 /**
  * Small lookup tables (property, skill type and wiki maps) loaded once from Supabase.

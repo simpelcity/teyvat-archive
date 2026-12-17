@@ -18,10 +18,27 @@ if (!Array.isArray(characters)) {
   process.exit(1)
 }
 
+// HoYoLAB gives every Traveler the same id; the DB keys each element's Traveler by its own id.
+const travelerIds: Record<string, number> = {
+  Anemo: 10000007, Geo: 10000008, Electro: 10000009, Dendro: 100000010,
+  Hydro: 100000011, Pyro: 100000012, Cryo: 100000013,
+}
+for (const { base } of characters) {
+  if (base.name !== 'Traveler') continue
+  const id = travelerIds[base.element]
+  if (!id) {
+    console.error(`No Traveler id for element "${base.element}", add it to travelerIds in scripts/sync.ts`)
+    process.exit(1)
+  }
+  base.id = id
+}
+
 const supabase = createClient(url, serviceKey, { auth: { persistSession: false } })
 const { data, error } = await supabase.rpc('sync_characters', { payload: characters })
 if (error) {
   console.error(`Sync failed, nothing was saved: ${error.message}`)
   process.exit(1)
 }
-console.log(`Synced ${characters.length} characters, ${data} rows changed.`)
+const changed: string[] = data.characters
+console.log(`Synced ${characters.length} characters: ${changed.length} changed, ${data.rows} rows written.`)
+if (changed.length) console.log(`Changed: ${changed.join(', ')}`)
