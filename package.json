@@ -29,5 +29,6 @@
     "@types/node": "^26.6.12",
     "sass": "^1.107.1",
     "tsx": "^4.23.15"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }
